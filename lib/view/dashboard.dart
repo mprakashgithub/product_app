@@ -37,24 +37,17 @@ class _DashboardState extends State<Dashboard> {
         body: ListView.builder(
           itemCount: controller.products.length, // Use the actual item count
           itemBuilder: (context, index) {
-            return controller.products.isEmpty
-                ? Container(
-                    height: 50,
-                    width: 50,
-                    color: Colors.amber,
-                    child: CircularProgressIndicator(),
-                  )
-                : ListTile(
-                    title: Text(
-                      controller.products[index].title ?? "",
-                    ), // Replace with your actual data
-                    leading: Image.network(
-                      controller.products[index].thumbnail ?? '',
-                      width: 50,
-                      height: 50,
-                      fit: BoxFit.cover,
-                    ),
-                  );
+            return ListTile(
+              title: Text(
+                controller.products[index].title ?? "",
+              ), // Replace with your actual data
+              leading: Image.network(
+                controller.products[index].thumbnail ?? '',
+                width: 50,
+                height: 50,
+                fit: BoxFit.cover,
+              ),
+            );
           },
         ),
       );
